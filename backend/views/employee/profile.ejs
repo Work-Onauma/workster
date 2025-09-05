@@ -1,0 +1,170 @@
+<%- include('../partials/header') %>
+  <%- include('../partials/navbar') %>
+
+    <div class="col-md-10 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold">พนักงาน</h4>
+      </div>
+      <p>หน้าหลัก</p>
+
+      <div class="card p-4">
+
+
+        <div class="container mt-4">
+          <div class="row">
+
+            <!-- รูปโปรไฟล์ -->
+            <div class="col-md-4 d-flex justify-content-center mb-4">
+              <div style="position: relative; width: 120px; height: 120px;">
+                <img id="profileImage"
+                  src="data:image/jpeg;base64,<%= Buffer.from(employee.emp_pic).toString('base64') %>" alt="Profile"
+                  class="rounded-circle border" style="width: 120px; height: 120px; object-fit: cover;">
+                <input type="file" id="fileInput" style="display: none;" accept="image/*"
+                  onchange="previewImage(event)">
+              </div>
+            </div>
+
+            <!-- ฟอร์มข้อมูลพนักงาน -->
+            <div class="col-md-8">
+              <div class="row mb-2">
+                <div class="col-md-3">ชื่อ - สกุล :</div>
+                <div class="col-md-9">
+                  <%= employee.emp_name %>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-3">ตำแหน่ง :</div>
+                <div class="col-md-9">
+                  <%= employee.jobpos_name %>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-3">Email :</div>
+                <div class="col-md-9">
+                  <%= employee.emp_email %>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-3">เบอร์โทร :</div>
+                <div class="col-md-9">
+                  <%= employee.emp_tel %>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-3">ที่อยู่ :</div>
+                <div class="col-md-9">
+                  <%= employee.emp_address %>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-3">วันเกิด :</div>
+                <div class="col-md-9">
+                  <%= employee.emp_birthday instanceof Date ? employee.emp_birthday.toISOString().slice(0, 10) : '' %>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-3">วันที่เริ่มงาน :</div>
+                <div class="col-md-9">
+                  <%= employee.emp_startwork instanceof Date ? employee.emp_startwork.toISOString().slice(0, 10) : '' %>
+                </div>
+              </div>
+            </div>
+
+            <h4 class="fw-bold mt-4">ลงงานทั้งหมด</h4>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <div class="card card-green">
+                  <div class="card-body">
+                    <h5 class="card-title">มาตรงเวลา</h5>
+                    <h1 class="text-end">
+                      <%= attendanceSummary.ontimeCheckin || 0 %>
+                    </h1>
+                    <p class="card-text text-end">ครั้ง</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card card-yellow">
+                  <div class="card-body">
+                    <h5 class="card-title">มาสาย</h5>
+                    <h1 class="text-end">
+                      <%= attendanceSummary.lateCheckin || 0 %>
+                    </h1>
+                    <p class="card-text text-end">ครั้ง</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card card-red">
+                  <div class="card-body">
+                    <h5 class="card-title">ขาด/ลา</h5>
+                    <h1 class="text-end">
+                      <%= approvedLeaveCount %>
+                    </h1>
+                    <p class="card-text text-end">ครั้ง</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="fw-bold text-danger fs-6">ลาป่วยได้อีก 20 วัน ลากิจ/ขาดงานได้อีก 1 วัน</p>
+
+        <div class="d-flex justify-content-end">
+          <form action="/employee/edit/<%= employee.emp_id %>" method="get" style="display:inline;">
+            <button type="submit" class="btn btn-warning ms-2 " style="cursor: pointer;">อัพเดท</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="confirmRejectModal" tabindex="-1" aria-labelledby="confirmRejectModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title" id="selfEvalModalLabel">แจ้งเตือน</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+          </div>
+          <div class="modal-body">
+            ระบบจะทำการลบข้อมูล
+          </div>
+          <div class="modal-footer">
+            <form action="/employee/delete/<%= employee.emp_id %>" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-danger" id="confirmRejectBtn">ยืนยัน</button>
+            </form>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="cannotDeleteModal" tabindex="-1" aria-labelledby="cannotDeleteModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title" id="selfEvalModalLabel">แจ้งเตือน</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+          </div>
+          <div class="modal-body">
+            ไม่สามารถลบบัญชีของตนเองได้
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <%- include('../partials/footer') %>
