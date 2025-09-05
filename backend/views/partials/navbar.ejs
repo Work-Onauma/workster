@@ -1,0 +1,54 @@
+<div class="col-md-2 sidebar bg-light p-3 rounded shadow-sm">
+  <% if (user) { %>
+    <% if (user.jobpos_id === 1 || user.jobpos_id === 2 || user.jobpos_id === 3) { %>
+      <h5 class="mt-3 mb-3 border-bottom pb-2">รายการ HR</h5>
+      <div class="d-flex flex-column mb-4">
+        <a href="/employee" class="text-decoration-none mb-2 link-item">ข้อมูลพนักงาน</a>
+        <a href="/leave-work" class="text-decoration-none mb-2 link-item">รายการทำงานลา</a>
+        <a href="/salary" class="text-decoration-none mb-2 link-item">จัดการเงินเดือน</a>
+        <a href="/evaluation" class="text-decoration-none mb-2 link-item">การประเมินผล</a>
+        <a href="/position" class="text-decoration-none mb-2 link-item">ตำแหน่งงาน</a>
+        <a href="/apply-work" class="text-decoration-none mb-2 link-item">ผู้สมัครงาน</a>
+        <a href="/about" class="text-decoration-none mb-2 link-item">ตั้งค่าบริษัท</a>
+      </div>
+    <% } %>
+
+    <h5 class="mt-3 mb-3 border-bottom pb-2">รายการ พนักงาน</h5>
+    <div class="d-flex flex-column">
+      <a href="/profile" class="text-decoration-none mb-2 link-item">ข้อมูลส่วนตัว</a>
+      <a href="/request" class="text-decoration-none mb-2 link-item">แจ้งลางาน</a>
+      <a href="/salary/me" class="text-decoration-none mb-2 link-item">ดูข้อมูลเงินเดือน</a>
+    </div>
+
+  <% } else { %>
+      <div class="d-flex flex-column mb-4">
+        <a href="/login" class="text-decoration-none mb-2 link-item">กรุณาเข้าสู่ระบบ</a>
+      </div>
+
+    <!-- <h5 class="mt-3 mb-3 text-danger">กรุณาเข้าสู่ระบบ</h5>
+    <a href="/login" class="btn btn-primary w-100">เข้าสู่ระบบ</a> -->
+  <% } %>
+</div>
+
+<style>
+  .link-item {
+    position: relative;
+    padding-left: 20px; /* ระยะระหว่างจุดกับข้อความ */
+  }
+
+  .link-item::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .link-item:hover {
+    background-color: #f8f9fa;
+    border-radius: 4px;
+  }
+</style>
