@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap');
+
+/* แก้ไขใหม่เพื่อให้พื้นหลังครอบคลุมและสมส่วน */
+body, html, #root, .full-screen-bg {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  font-family: "Noto Sans Thai", sans-serif;
+  background-color: #f8f9fa; /* สีพื้นหลังหลักที่อ่อนกว่า */
+}
+
+.full-screen-bg {
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.registration-card {
+  max-width: 100%;
+  width: 100%; /* ทำให้การ์ดเต็มความกว้างของ col ที่ครอบอยู่ */
+  margin: 50px 0; /* ปรับ margin เป็น 50px บน/ล่าง */
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ลบโค้ดที่ไม่จำเป็นออก */
+.sidebar, .form-label-custom, .form-control-custom, .row-custom {
+  /* ลบหรือแก้ไขตามที่จำเป็น */
+}
+
+.ws-stepper {
+  margin-top: -3rem !important; /* ปรับให้ Stepper ลอยขึ้นมาเล็กน้อย */
+  margin-bottom: 2rem !important;
+}
+
+.ws-section {
+  flex-grow: 1; /* ทำให้ส่วนนี้ขยายเพื่อดัน Footer ลงไปด้านล่าง */
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.card {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important; /* ปรับเงาให้ดูชัดเจนขึ้น */
+  border: none !important;
+}
+
+.d-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+/* สไตล์สำหรับปุ่ม 3 ปุ่มที่เรียงกัน */
+.button-group-full-width {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.button-group-full-width .btn {
+  flex: 1;
+}
+
+/* ถ้าอยากได้ปุ่ม "ย้อนกลับ" ที่มีขอบ */
+.ws-btn-outline {
+  border: 1px solid var(--ws-muted);
+  color: var(--ws-muted);
+  background: transparent;
+}
+.ws-btn-outline:hover {
+  background: var(--ws-muted);
+  color: #fff;
+}
