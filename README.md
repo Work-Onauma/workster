@@ -20,26 +20,7 @@ Core HR
 ระบบข้อมูลบริษัทและนโยบาย (About / Settings)
 
 
-Recruitment
 
-สร้างและเผยแพร่ประกาศรับสมัครงาน (Job Posting)
-
-ระบบรับใบสมัครออนไลน์ (Job Applications)
-
-จัดการการสัมภาษณ์และผลการคัดเลือก (Interview & Decision)
-
-ระบบสมัครสมาชิกบริษัทใหม่ (Company Registration)
-
-Authentication & Roles
-
-
-Super Admin (จัดการบริษัททั้งหมด)
-
-Company Admin / HR (จัดการพนักงานในบริษัท)
-
-Employee (เข้าดูข้อมูลตนเอง)
-
-Public Users (สมัครงาน)
 
 
 ผู้พัฒนา (Developed By)
